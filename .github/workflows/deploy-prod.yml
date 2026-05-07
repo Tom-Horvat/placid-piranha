@@ -1,0 +1,49 @@
+name: Deploy — Prod
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build (multi-arch)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # TODO(step-7): Gradle build
+      # TODO(step-7): Unit tests
+      # TODO(step-7): Integration tests
+      # TODO(step-7): Build multi-arch Docker image (linux/amd64 + linux/arm64)
+      # TODO(step-7): Push to ghcr.io/${{ github.repository }}/backend:prod
+
+      - name: Placeholder
+        run: echo "Build pipeline — wired up in Step 7"
+
+  approve:
+    name: Await Production Approval
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Approved
+        run: echo "Production deployment approved — proceeding"
+
+  deploy:
+    name: Deploy to Prod (Oryx)
+    needs: approve
+    runs-on: ubuntu-latest
+    steps:
+      # TODO(step-7): SSH into Oryx, docker compose pull, docker compose up -d
+      # Secrets needed: PROD_SSH_HOST, PROD_SSH_USER, SSH_PRIVATE_KEY
+
+      - name: Placeholder
+        run: echo "Deploy to Oryx prod — wired up in Step 7"

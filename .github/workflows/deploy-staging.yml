@@ -1,0 +1,40 @@
+name: Deploy — Staging
+
+on:
+  push:
+    branches: [staging]
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build (multi-arch)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # TODO(step-7): Gradle build
+      # TODO(step-7): Unit tests
+      # TODO(step-7): Integration tests
+      # TODO(step-7): Build multi-arch Docker image (linux/amd64 + linux/arm64)
+      # TODO(step-7): Push to ghcr.io/${{ github.repository }}/backend:staging
+
+      - name: Placeholder
+        run: echo "Build pipeline — wired up in Step 7"
+
+  deploy:
+    name: Deploy to Staging (Pi)
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      # TODO(step-7): SSH into Pi, docker compose pull, docker compose up -d
+      # Secrets needed: STAGING_SSH_HOST, STAGING_SSH_USER, SSH_PRIVATE_KEY
+
+      - name: Placeholder
+        run: echo "Deploy to Pi staging — wired up in Step 7"

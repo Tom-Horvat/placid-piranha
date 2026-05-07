@@ -1,0 +1,69 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# IntelliJ IDEA / Android Studio
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+# Android
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Kotlin
+*.class
+*.kotlin_module
+
+# KMP / Compose Multiplatform
+kotlin-js-store/
+.kotlin/
+xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# Environment / secrets — never commit these
+.env
+.env.dev
+.env.staging
+.env.prod
+!.env.example
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+.nfs*
+
+# Node (web tooling)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Distribution / build output
+dist/
+*.tar.gz
+*.zip
+
+# Logs
+*.log
+logs/
+
+# Docker overrides (local only)
+docker-compose.override.yml
